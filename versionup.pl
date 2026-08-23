@@ -10,8 +10,8 @@ use FindBin '$Bin';
 use File::Slurper qw!read_text write_text!;
 use Deploy 'make_date';
 
-my $version = '0.11_01';
-my $newversion = '0.12';
+my $version = '0.12';
+my $newversion = '0.13';
 
 my @pmfiles = qw!
     lib/Gzip/Libdeflate.pm

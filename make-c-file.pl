@@ -28,7 +28,7 @@ EOF
 
 my %version;
 
-my $dir = "$Bin/../../software/libdeflate/libdeflate-1.25";
+my $dir = "$Bin/../../software/libdeflate/libdeflate-1.26";
 if (! -d $dir) {
     die "No $dir";
 }
