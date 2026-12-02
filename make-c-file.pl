@@ -28,7 +28,7 @@ EOF
 
 my %version;
 
-my $dir = "$Bin/../../software/libdeflate/libdeflate-1.26";
+my $dir = "$Bin/../../software/libdeflate/libdeflate-1.27";
 if (! -d $dir) {
     die "No $dir";
 }
@@ -75,6 +75,13 @@ for my $file (@hfiles) {
 	$text =~ s!$type-\.\./!!;
     }
     $text =~ s!$comment_re!!g;
+    # In version 1.27 of libdeflate, decompress_template.h uses
+    # BITBUF_NBITS, but this is ambiguous between the files
+    # deflate_compress and deflate_decompress, so we disambiguate it
+    # here using the same methods as below.
+    if ($file =~ /decompress_template/) {
+	$text =~ s!(BITBUF_NBITS)!DECOMPRESS_$1!g;
+    }
     $includes{$bfile} = $text;
 }
 if ($verbose) {
@@ -111,6 +118,7 @@ for my $cfile (@cfiles) {
 	my $type = $1;
 	$text =~ s!\bdispatch!${type}_dispatch!g;
     }
+    # Disambiguate BITBUF_NBITS.
     if ($cfile =~ m!deflate_((?:de)?compress)!) {
 	my $what = uc $1;
 	$text =~ s!(BITBUF_NBITS)!${what}_$1!g;
@@ -163,6 +171,7 @@ while ($c =~ m!
 	    |gzip_constants
 	    |zlib_constants
 	    |cpu_features_common
+	    |find_min_cost_path_template
 	    )\.h
 	)
 	[">]
@@ -203,7 +212,10 @@ write_text ("$Bin/libdeflate-one.c", $c);
 # Test compilation
 system ("cc -c $Bin/libdeflate-one.c");
 # Remove the o file, we are going to include the C file in our thing.
-unlink "$Bin/libdeflate-one.o" or die $!;
+my $o = "$Bin/libdeflate-one.o"; 
+if (-f $o) {
+    unlink $o or die "Can't unlink $o: $!";
+}
 
 if (! keys %version) {
     die "No version information was found";
