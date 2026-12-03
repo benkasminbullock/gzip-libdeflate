@@ -1,6 +1,6 @@
 Revision history for Perl module Gzip::Libdeflate
 
-0.13_01 2026-08-23
+0.13_02 2026-12-03
 
 - Update libdeflate to 1.27
 
