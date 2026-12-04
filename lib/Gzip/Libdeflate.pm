@@ -1,7 +1,7 @@
 package Gzip::Libdeflate;
 use warnings;
 use strict;
-our $VERSION = '0.13_03';
+our $VERSION = '0.13_04';
 require XSLoader;
 XSLoader::load ('Gzip::Libdeflate', $VERSION);
 

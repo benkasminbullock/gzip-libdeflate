@@ -204,6 +204,12 @@ while ($c =~ m!
 
 $c =~ s!\blen_t\b!libdeflate_len_t!g;
 
+# NetBSD doesn't like bswap:
+# https://www.cpantesters.org/cpan/report/4f613444-ef76-11f1-989f-a3d4fa4f48f2
+
+# The space before bswap is necessary, otherwise this catches __builtin_bswap.
+$c =~ s! bswap(16|32|64)\(! libdeflate_bswap$1(!g;
+
 # Restore #
 
 $c =~ s!hashhashhash!#!g;
